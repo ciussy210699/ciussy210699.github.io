@@ -6,7 +6,7 @@ function render(filter='all'){
  count.textContent=visible.length+' '+(visible.length===1?'fotografia':'fotografie');gallery.replaceChildren();
  visible.forEach((p,i)=>{
  const b=el('button','photo');b.type='button';b.setAttribute('aria-label','Ingrandisci '+p.title);
- const wrap=el("span","photo-wrap"),img=el("img");img.src=p.file.endsWith(".webp")?"assets/foto/"+encodeURIComponent(p.file):encodeURIComponent(p.file);img.alt=p.title;img.loading="lazy";img.onerror=()=>{b.remove();count.textContent=gallery.children.length+" fotografie";};wrap.append(img);
+ const wrap=el("span","photo-wrap"),img=el("img");img.alt=p.title;img.onerror=()=>{b.remove();count.textContent=gallery.children.length+" fotografie";};img.src=p.file.endsWith(".webp")?"assets/foto/"+encodeURIComponent(p.file):encodeURIComponent(p.file);wrap.append(img);
  const meta=el('span','photo-meta'), label=el('span');label.append(el('strong','',p.title),el('small','',p.gallery));meta.append(label,el('span','zoom','+'));b.append(wrap,meta);
  b.onclick=()=>{previousFocus=b;activeIndex=i;updateLightbox();lightbox.showModal();document.body.style.overflow='hidden'};gallery.append(b);
  });
