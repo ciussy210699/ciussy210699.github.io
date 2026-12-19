@@ -53,5 +53,18 @@
   height: auto;
   object-fit: contain;
 }
+/* Galleria più ampia su desktop */
+@media (min-width: 901px) {
+  #galleria.section {
+    max-width: 1680px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
 
 
