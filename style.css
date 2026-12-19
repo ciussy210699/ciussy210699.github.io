@@ -3,3 +3,39 @@
 .hero-image{background:linear-gradient(90deg,rgba(5,11,18,.83),rgba(5,11,18,.34) 48%,rgba(5,11,18,.04)),linear-gradient(0deg,#090e16,transparent 25%),var(--cover,url('assets/hero.webp')) center 55%/cover}
 .gallery{display:block;columns:3;column-gap:22px}.photo{width:100%;break-inside:avoid;margin-bottom:25px}.photo-wrap{aspect-ratio:auto}.photo img{width:100%;height:auto;object-fit:contain}.pin{font-size:11px;background:#102229d9;border-radius:4px}
 @media(max-width:900px){.gallery{columns:2}}@media(max-width:640px){.gallery{columns:1}.hero-image{background:linear-gradient(90deg,#060d17b0,#060d172e),linear-gradient(0deg,#090e16,transparent 35%),var(--cover,url('assets/hero.webp')) 56% center/cover}}
+
+/* Galleria fotografica ordinata */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  columns: auto;
+}
+
+.photo {
+  width: 100%;
+  margin: 0;
+}
+
+.photo-wrap {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
