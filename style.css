@@ -66,5 +66,14 @@
     gap: 28px;
   }
 }
+/* Galleria più larga */
+@media (min-width: 901px) {
+  .section:has(.gallery) {
+    max-width: 1680px;
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
 
 
